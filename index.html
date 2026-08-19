@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8f1d14" />
+    <meta
+      name="description"
+      content="KOPI 434 包装设计 A/B 偏好调查与访谈工具"
+    />
+    <title>KOPI 434 包装设计调查问卷</title>
+    <link rel="preload" href="./design-a.webp" as="image" />
+    <link rel="preload" href="./design-b.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="回到问卷首页" id="homeLink">
+        <span class="brand-badge">434</span>
+        <span>
+          <strong>KOPI 434</strong>
+          <small>PACKAGING RESEARCH</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="save-indicator" id="saveIndicator" aria-live="polite">
+          <i></i> 草稿自动保存
+        </span>
+        <button class="ghost-button compact" type="button" id="tipsButton">
+          访谈提示
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing" id="landingView">
+        <div class="hero-copy">
+          <p class="eyebrow">包装方向研究 · A/B TEST</p>
+          <h1>哪一种包装，<br /><em>更让人想带回家？</em></h1>
+          <p class="hero-lead">
+            这份问卷将比较两款 KOPI 434 咖啡包装，了解不同年龄与消费场景下的真实偏好。
+            没有标准答案，请凭第一直觉回答。
+          </p>
+          <div class="hero-meta" aria-label="问卷信息">
+            <span><strong>约 8–10</strong> 分钟</span>
+            <span><strong>5</strong> 个部分</span>
+            <span><strong>匿名</strong> 作答</span>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" id="startButton">
+              开始填写 <span aria-hidden="true">→</span>
+            </button>
+            <button class="text-button" type="button" id="resumeButton" hidden>
+              继续上次进度
+            </button>
+            <a class="owner-results-link" href="results.html">
+              <span aria-hidden="true">🔒</span> 网页主人：查看结果后台
+            </a>
+          </div>
+          <p class="privacy-note">
+            请勿填写姓名、电话号码等敏感个人资料。答案只用于包装设计研究。
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-label="A 与 B 两款包装预览">
+          <article class="preview-card preview-a">
+            <div class="preview-label"><b>A</b><span>精致铁盒方案</span></div>
+            <button class="image-button" type="button" data-image="a" aria-label="放大查看 A 款包装">
+              <img src="./design-b.webp" alt="A 款精致铁盒咖啡包装" />
+              <span>点击放大</span>
+            </button>
+          </article>
+          <article class="preview-card preview-b">
+            <div class="preview-label"><b>B</b><span>经典纸盒方案</span></div>
+            <button class="image-button" type="button" data-image="b" aria-label="放大查看 B 款包装">
+              <img src="./design-a.webp" alt="B 款经典纸盒咖啡包装" />
+              <span>点击放大</span>
+            </button>
+          </article>
+          <div class="visual-stamp" aria-hidden="true">YOUR<br />VOICE<br />MATTERS</div>
+        </div>
+      </section>
+
+      <section class="survey-view" id="surveyView" hidden>
+        <div class="progress-wrap">
+          <div class="progress-copy">
+            <span id="progressLabel">第 1 部分，共 5 部分</span>
+            <strong id="progressPercent">20%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="survey-layout">
+          <aside class="section-nav" aria-label="问卷目录">
+            <p>问卷目录</p>
+            <button type="button" data-nav-step="0" class="active">
+              <span>01</span><b>基础信息</b><i>消费与背景</i>
+            </button>
+            <button type="button" data-nav-step="1">
+              <span>02</span><b>设计偏好</b><i>A/B 视觉测试</i>
+            </button>
+            <button type="button" data-nav-step="2">
+              <span>03</span><b>购买场景</b><i>自用、送礼与阻碍</i>
+            </button>
+            <button type="button" data-nav-step="3">
+              <span>04</span><b>深度洞察</b><i>面子与性价比</i>
+            </button>
+            <button type="button" data-nav-step="4">
+              <span>05</span><b>开放建议</b><i>自由表达</i>
+            </button>
+          </aside>
+
+          <form class="survey-card" id="surveyForm" novalidate>
+            <section class="form-section active" data-step="0">
+              <div class="section-heading">
+                <span>PART 01</span>
+                <h2>先认识一下您</h2>
+                <p>这些资料只用于比较不同群体的包装偏好，不会要求可识别个人身份的信息。</p>
+              </div>
+
+              <fieldset class="question" data-required-question="gender">
+                <legend><span>01</span> 您的性别是？ <sup>必填</sup></legend>
+                <div class="choice-grid two">
+                  <label class="choice-row"><input type="radio" name="gender" value="男性" /><span>男性</span></label>
+                  <label class="choice-row"><input type="radio" name="gender" value="女性" /><span>女性</span></label>
+                  <label class="choice-row"><input type="radio" name="gender" value="不愿透露/其他" /><span>不愿透露 / 其他</span></label>
+                </div>
+                <p class="field-error">请选择一个答案。</p>
+              </fieldset>
+
+              <fieldset class="question" data-required-question="age">
+                <legend><span>02</span> 您的年龄段是？ <sup>必填</sup></legend>
+                <div class="choice-grid three">
+                  <label class="choice-card">
+                    <input type="radio" name="age" value="80后" />
+                    <span><b>80后</b><small>1980–1989</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="age" value="90后" />
+                    <span><b>90后</b><small>1990–1999</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="age" value="00后" />
+                    <span><b>00后</b><small>2000–2009</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="age" value="50岁以上" />
+                    <span><b>50岁以上</b><small>50 YEARS &amp; ABOVE</small></span>
+                  </label>
+                </div>
+                <p class="field-error">请选择一个年龄段。</p>
+              </fieldset>
+
+              <fieldset class="question">
+                <legend><span>03</span> 您目前的职业或背景是？ <sup>点选即可</sup></legend>
+                <div class="choice-grid two">
+                  <label class="choice-row"><input type="radio" name="occupation" value="学生" /><span>学生</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="上班族" /><span>上班族</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="专业人士/管理层" /><span>专业人士 / 管理层</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="自雇人士/生意人" /><span>自雇人士 / 生意人</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="家庭主妇/主夫" /><span>家庭主妇 / 主夫</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="退休人士" /><span>退休人士</span></label>
+                  <label class="choice-row"><input type="radio" name="occupation" value="其他" /><span>其他</span></label>
+                </div>
+                <input class="text-input other-input" type="text" name="occupation_other" placeholder="其他职业（选填）" maxlength="100" />
+              </fieldset>
+
+              <fieldset class="question" data-required-question="coffee_habit">
+                <legend><span>04</span> 您平时喝咖啡的频率是？ <sup>必填</sup></legend>
+                <div class="choice-grid two">
+                  <label class="choice-row"><input type="radio" name="coffee_habit" value="每天饮用" /><span>每天饮用</span></label>
+                  <label class="choice-row"><input type="radio" name="coffee_habit" value="每周饮用" /><span>每周饮用</span></label>
+                  <label class="choice-row"><input type="radio" name="coffee_habit" value="偶尔饮用" /><span>偶尔饮用</span></label>
+                  <label class="choice-row"><input type="radio" name="coffee_habit" value="基本不喝" /><span>基本不喝</span></label>
+                </div>
+                <p class="field-error">请选择您的咖啡饮用频率。</p>
+              </fieldset>
+            </section>
+
+            <section class="form-section" data-step="1" hidden>
+              <div class="section-heading">
+                <span>PART 02</span>
+                <h2>包装设计偏好测试</h2>
+                <p>请先观察两款设计，再凭第一印象回答。点击图片可查看大图。</p>
+              </div>
+
+              <div class="compare-panel">
+                <article>
+                  <button type="button" class="compare-image" data-image="a">
+                    <img src="./design-b.webp" alt="A 款精致铁盒方案" />
+                    <span>放大查看</span>
+                  </button>
+                  <div><b>A 款</b><p>精致焕新 · 铁盒方案</p></div>
+                </article>
+                <div class="versus">VS</div>
+                <article>
+                  <button type="button" class="compare-image" data-image="b">
+                    <img src="./design-a.webp" alt="B 款经典纸盒方案" />
+                    <span>放大查看</span>
+                  </button>
+                  <div><b>B 款</b><p>经典怀旧 · 纸盒方案</p></div>
+                </article>
+              </div>
+
+              <fieldset class="question" data-required-question="first_choice">
+                <legend><span>01</span> 第一眼，您更倾向哪一款？ <sup>必填</sup></legend>
+                <div class="choice-grid three">
+                  <label class="choice-card bold-choice"><input type="radio" name="first_choice" value="A款" /><span><b>A 款</b><small>更吸引我</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="first_choice" value="B款" /><span><b>B 款</b><small>更吸引我</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="first_choice" value="没有明显偏好" /><span><b>都差不多</b><small>没有明显偏好</small></span></label>
+                </div>
+                <p class="field-error">请选择您的第一印象。</p>
+              </fieldset>
+
+              <fieldset class="question chip-question">
+                <legend><span>02</span> 为什么？请描述您的直观感受。 <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="first_reason" value="更有质感" /><span>更有质感</span></label>
+                  <label><input type="checkbox" name="first_reason" value="更时尚" /><span>更时尚</span></label>
+                  <label><input type="checkbox" name="first_reason" value="更亲切" /><span>更亲切</span></label>
+                  <label><input type="checkbox" name="first_reason" value="更像送礼产品" /><span>更像送礼产品</span></label>
+                </div>
+                <textarea class="other-textarea" name="first_reason_other" rows="4" maxlength="500" placeholder="其他原因（最多 500 字，可不填）"></textarea>
+              </fieldset>
+
+              <fieldset class="question chip-question">
+                <legend><span>03</span> A 款铁盒带给您什么感觉？ <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="a_impression" value="现代" /><span>现代</span></label>
+                  <label><input type="checkbox" name="a_impression" value="高级" /><span>高级</span></label>
+                  <label><input type="checkbox" name="a_impression" value="精致" /><span>精致</span></label>
+                  <label><input type="checkbox" name="a_impression" value="醒目" /><span>醒目</span></label>
+                  <label><input type="checkbox" name="a_impression" value="适合送礼" /><span>适合送礼</span></label>
+                  <label><input type="checkbox" name="a_impression" value="冷淡" /><span>冷淡</span></label>
+                  <label><input type="checkbox" name="a_impression" value="普通" /><span>普通</span></label>
+                  <label><input type="checkbox" name="a_impression" value="过度包装" /><span>过度包装</span></label>
+                </div>
+                <input class="text-input other-input" type="text" name="a_impression_other" placeholder="其他感觉（选填）" maxlength="100" />
+              </fieldset>
+
+              <fieldset class="question chip-question">
+                <legend><span>04</span> B 款纸盒带给您什么感觉？ <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="b_impression" value="怀旧" /><span>怀旧</span></label>
+                  <label><input type="checkbox" name="b_impression" value="传统" /><span>传统</span></label>
+                  <label><input type="checkbox" name="b_impression" value="亲切" /><span>亲切</span></label>
+                  <label><input type="checkbox" name="b_impression" value="经典" /><span>经典</span></label>
+                  <label><input type="checkbox" name="b_impression" value="有文化感" /><span>有文化感</span></label>
+                  <label><input type="checkbox" name="b_impression" value="老气" /><span>老气</span></label>
+                  <label><input type="checkbox" name="b_impression" value="廉价感" /><span>廉价感</span></label>
+                  <label><input type="checkbox" name="b_impression" value="复杂" /><span>复杂</span></label>
+                </div>
+                <input class="text-input other-input" type="text" name="b_impression_other" placeholder="其他感觉（选填）" maxlength="100" />
+              </fieldset>
+
+              <label class="question block-question">
+                <span class="question-title"><i>05</i> A 款让您联想到什么年代、品牌或事物？</span>
+                <span class="question-help">不必迎合选项，请写下最真实的联想。</span>
+                <textarea name="a_association" rows="3" maxlength="400" placeholder="例如：旧时咖啡店、长辈家里的食品包装……"></textarea>
+              </label>
+
+              <fieldset class="question">
+                <legend><span>06</span> 您会觉得 A 款“过时”吗？</legend>
+                <div class="choice-grid three">
+                  <label class="choice-row"><input type="radio" name="a_outdated" value="会" /><span>会</span></label>
+                  <label class="choice-row"><input type="radio" name="a_outdated" value="不会" /><span>不会</span></label>
+                  <label class="choice-row"><input type="radio" name="a_outdated" value="不确定" /><span>不确定</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-section" data-step="2" hidden>
+              <div class="section-heading">
+                <span>PART 03</span>
+                <h2>放进真实购买场景</h2>
+                <p>同一款产品，在“自己喝”和“送给别人”时，选择可能完全不同。</p>
+              </div>
+
+              <div class="scenario-banner">
+                <span>想象一下</span>
+                <p>您正在商店货架前，两款咖啡的内容与容量相同，只有包装呈现方式不同。</p>
+              </div>
+
+              <fieldset class="question" data-required-question="self_choice">
+                <legend><span>01</span> 买来自己日常饮用，您会选哪一款？ <sup>必填</sup></legend>
+                <div class="choice-grid three">
+                  <label class="choice-card bold-choice"><input type="radio" name="self_choice" value="A款" /><span><b>A 款</b><small>自己喝</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="self_choice" value="B款" /><span><b>B 款</b><small>自己喝</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="self_choice" value="都不会选择" /><span><b>都不会</b><small>两款都不适合</small></span></label>
+                </div>
+                <p class="field-error">请选择一个答案。</p>
+              </fieldset>
+
+              <label class="question block-question">
+                <span class="question-title"><i>02</i> 为什么？</span>
+                <span class="question-help">可考虑：方便性、个人审美、性价比、收纳或重复使用。</span>
+                <textarea name="self_reason" rows="4" maxlength="500" placeholder="请说明您在自用场景的考虑……"></textarea>
+              </label>
+
+              <div class="scenario-banner gift">
+                <span>换个场景</span>
+                <p>想象您要去拜访一位朋友或长辈，手里拿着这份咖啡作为礼物。</p>
+              </div>
+
+              <fieldset class="question" data-required-question="gift_choice">
+                <legend><span>03</span> 买来送礼，您会选哪一款？ <sup>必填</sup></legend>
+                <div class="choice-grid three">
+                  <label class="choice-card bold-choice"><input type="radio" name="gift_choice" value="A款" /><span><b>A 款</b><small>送给别人</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="gift_choice" value="B款" /><span><b>B 款</b><small>送给别人</small></span></label>
+                  <label class="choice-card bold-choice"><input type="radio" name="gift_choice" value="都不会选择" /><span><b>都不会</b><small>两款都不适合</small></span></label>
+                </div>
+                <p class="field-error">请选择一个答案。</p>
+              </fieldset>
+
+              <label class="question block-question">
+                <span class="question-title"><i>04</i> 为什么？</span>
+                <span class="question-help">可考虑：是否有面子、是否有心意、是否符合收礼对象的喜好。</span>
+                <textarea name="gift_reason" rows="4" maxlength="500" placeholder="请说明您在送礼场景的考虑……"></textarea>
+              </label>
+
+              <fieldset class="question chip-question">
+                <legend><span>05</span> 如果两款都不想买，主要阻碍是什么？ <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="purchase_barrier" value="设计太复杂" /><span>设计太复杂</span></label>
+                  <label><input type="checkbox" name="purchase_barrier" value="信息看不懂" /><span>信息看不懂</span></label>
+                  <label><input type="checkbox" name="purchase_barrier" value="看起来不好喝" /><span>看起来不好喝</span></label>
+                  <label><input type="checkbox" name="purchase_barrier" value="不够高级" /><span>不够高级</span></label>
+                  <label><input type="checkbox" name="purchase_barrier" value="包装不环保" /><span>包装不环保</span></label>
+                  <label><input type="checkbox" name="purchase_barrier" value="预期价格太高" /><span>预期价格太高</span></label>
+                </div>
+                <input class="text-input other-input" type="text" name="purchase_barrier_other" placeholder="其他原因（选填）" maxlength="120" />
+              </fieldset>
+            </section>
+
+            <section class="form-section" data-step="3" hidden>
+              <div class="section-heading">
+                <span>PART 04</span>
+                <h2>面子、价格与送礼习惯</h2>
+                <p>这一部分帮助我们理解“包装价值”在华人消费与送礼场景中的真实分量。</p>
+              </div>
+
+              <fieldset class="question">
+                <legend><span>01</span> 买咖啡时，您更看重哪一边？ <sup>点选即可</sup></legend>
+                <div class="choice-grid three">
+                  <label class="choice-card"><input type="radio" name="priority" value="包装的精致感/面子" /><span><b>精致感 / 面子</b><small>包装看起来有价值</small></span></label>
+                  <label class="choice-card"><input type="radio" name="priority" value="两者同等重要" /><span><b>两者同等重要</b><small>包装与内容都要兼顾</small></span></label>
+                  <label class="choice-card"><input type="radio" name="priority" value="包装内的分量/性价比" /><span><b>分量 / 性价比</b><small>更在意内容与价格</small></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question">
+                <legend><span>02</span> 你会花多少钱买咖啡送礼？ <sup>点选即可</sup></legend>
+                <div class="choice-grid two premium-grid">
+                  <label class="choice-row"><input type="radio" name="gift_budget" value="RM15" /><span>RM15</span></label>
+                  <label class="choice-row"><input type="radio" name="gift_budget" value="RM30" /><span>RM30</span></label>
+                  <label class="choice-row"><input type="radio" name="gift_budget" value="RM50" /><span>RM50</span></label>
+                  <label class="choice-row"><input type="radio" name="gift_budget" value="RM80" /><span>RM80</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question">
+                <legend><span>03</span> 送礼时，您更倾向哪种包装？</legend>
+                <div class="choice-grid three">
+                  <label class="choice-card"><input type="radio" name="gift_style" value="看起来贵重" /><span><b>看起来贵重</b><small>精致、有面子</small></span></label>
+                  <label class="choice-card"><input type="radio" name="gift_style" value="有文化底蕴/复古感" /><span><b>文化与复古</b><small>有故事、有特色</small></span></label>
+                  <label class="choice-card"><input type="radio" name="gift_style" value="视收礼对象而定" /><span><b>视对象而定</b><small>先考虑对方喜好</small></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question chip-question">
+                <legend><span>04</span> 哪一种人或场合，最适合收到铁盒包装咖啡（A 咖啡包装）？ <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="tin_gift_scenario" value="拜访长辈" /><span>拜访长辈</span></label>
+                  <label><input type="checkbox" name="tin_gift_scenario" value="节庆送礼" /><span>节庆送礼</span></label>
+                  <label><input type="checkbox" name="tin_gift_scenario" value="外国游客伴手礼" /><span>外国游客伴手礼</span></label>
+                  <label><input type="checkbox" name="tin_gift_scenario" value="日常小礼物" /><span>日常小礼物</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="question chip-question">
+                <legend><span>05</span> 哪一种人或场合，最适合收到纸盒包装咖啡（B 咖啡包装）？ <sup>可多选</sup></legend>
+                <div class="chip-grid">
+                  <label><input type="checkbox" name="box_gift_scenario" value="拜访长辈" /><span>拜访长辈</span></label>
+                  <label><input type="checkbox" name="box_gift_scenario" value="节庆送礼" /><span>节庆送礼</span></label>
+                  <label><input type="checkbox" name="box_gift_scenario" value="外国游客伴手礼" /><span>外国游客伴手礼</span></label>
+                  <label><input type="checkbox" name="box_gift_scenario" value="日常小礼物" /><span>日常小礼物</span></label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-section" data-step="4" hidden>
+              <div class="section-heading">
+                <span>PART 05</span>
+                <h2>最后，交给您来设计</h2>
+                <p>您的具体建议，会比简单的“喜欢 / 不喜欢”更能帮助我们改进。</p>
+              </div>
+
+              <label class="question block-question">
+                <span class="question-title"><i>01</i> 如果您是设计师，会增加或减少什么元素？</span>
+                <span class="question-help">可以谈颜色、字体、插图、材质、信息量、品牌故事或包装结构。</span>
+                <textarea class="large-textarea" name="improvement" rows="7" maxlength="800" placeholder="例如：我会保留…… / 我希望减少…… / 如果增加……会让我更想购买。"></textarea>
+              </label>
+
+              <label class="question block-question">
+                <span class="question-title"><i>02</i> 还有其他想告诉我们的事吗？</span>
+                <textarea name="other_comment" rows="4" maxlength="600" placeholder="其他意见（选填）"></textarea>
+              </label>
+
+              <div class="completion-note">
+                <span>✓</span>
+                <div><b>完成最后一步</b><p>点击“提交问卷”后，系统会直接送出您的答案。</p></div>
+              </div>
+            </section>
+
+            <div class="form-actions" id="formActions">
+              <button class="ghost-button" type="button" id="backButton" disabled>
+                <span aria-hidden="true">←</span> 上一步
+              </button>
+              <button class="primary-button" type="button" id="nextButton">
+                下一步 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="modal" id="imageModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="image-modal-card">
+        <div class="modal-header">
+          <div><b id="modalTitle">A 款</b><span id="modalSubtitle">精致铁盒方案</span></div>
+          <button type="button" class="modal-close" data-close-modal aria-label="关闭图片">×</button>
+        </div>
+        <img id="modalImage" src="./design-b.webp" alt="包装大图" />
+      </div>
+    </div>
+
+    <div class="modal" id="tipsModal" hidden role="dialog" aria-modal="true" aria-labelledby="tipsTitle">
+      <div class="modal-backdrop" data-close-tips></div>
+      <div class="tips-card">
+        <div class="modal-header">
+          <div><b id="tipsTitle">给访谈团队的执行建议</b><span>让反馈更真实、更容易分析</span></div>
+          <button type="button" class="modal-close" data-close-tips aria-label="关闭访谈提示">×</button>
+        </div>
+        <ol class="tips-list">
+          <li><span>01</span><div><b>务必记录年龄段</b><p>后续可对比 80后、90后、00后与 50岁以上受访者对“复古”和“现代”的偏好差异。</p></div></li>
+          <li><span>02</span><div><b>尽量展示实物或高质量打印稿</b><p>不要只用语言描述，以免材质、比例和颜色造成反馈偏差。</p></div></li>
+          <li><span>03</span><div><b>先问第一直觉，再提供提示</b><p>避免先说“复古”“高级”等词，影响受访者自己的判断。</p></div></li>
+          <li><span>04</span><div><b>引导进入具体场景</b><p>例如：“想象您要拜访一位长辈，手里拿着这个礼盒……”</p></div></li>
+          <li><span>05</span><div><b>追问“为什么”</b><p>当答案只有 A 或 B 时，再追问材质、价格感、送礼对象与购买阻碍。</p></div></li>
+        </ol>
+        <button class="primary-button full" type="button" data-close-tips>知道了</button>
+      </div>
+    </div>
+
+    <div class="modal" id="submitSuccessModal" hidden role="dialog" aria-modal="true" aria-labelledby="submitSuccessTitle">
+      <div class="modal-backdrop"></div>
+      <div class="submit-success-card">
+        <div class="done-mark">✓</div>
+        <p class="eyebrow">RESPONSE SUBMITTED</p>
+        <h2 id="submitSuccessTitle">已完成問卷</h2>
+        <p>感谢您的作答，您的答案已成功送出。</p>
+        <button class="primary-button full" type="button" id="submitSuccessButton">確定</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f1a13" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>KOPI 434 问卷结果后台</title>
+    <link rel="stylesheet" href="results.css" />
+  </head>
+  <body>
+    <header class="admin-topbar">
+      <a class="admin-brand" href="index.html">
+        <span>434</span>
+        <div><b>KOPI 434</b><small>SURVEY RESULTS</small></div>
+      </a>
+      <a class="back-link" href="index.html">返回公开问卷 →</a>
+    </header>
+
+    <main>
+      <section class="login-view" id="loginView">
+        <form class="login-card" id="loginForm">
+          <span class="lock-mark">●</span>
+          <p class="eyebrow">OWNER ACCESS</p>
+          <h1>问卷结果后台</h1>
+          <p>此页面只提供给网页主人。请输入主人密码后查看全部问卷结果。</p>
+          <label>
+            <span>主人密码</span>
+            <input id="passwordInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="请输入密码" required autofocus />
+          </label>
+          <p class="login-error" id="loginError" aria-live="polite"></p>
+          <button type="submit" id="loginButton">进入结果后台 <span>→</span></button>
+          <small>密码只会发送至本网站进行验证，不会显示在网页代码中。</small>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboardView" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">LIVE RESEARCH DASHBOARD</p>
+            <h1>包装设计调查结果</h1>
+            <p id="lastUpdated">正在载入最新结果……</p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" class="secondary-button" id="refreshButton">刷新资料</button>
+            <button type="button" class="primary-button" id="exportButton">导出全部 CSV</button>
+            <button type="button" class="text-button" id="lockButton">锁定后台</button>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="筛选结果">
+          <label><span>性别</span><select id="genderFilter"><option value="">全部性别</option></select></label>
+          <label><span>年龄</span><select id="ageFilter"><option value="">全部年龄</option></select></label>
+          <label><span>喝咖啡频率</span><select id="coffeeFilter"><option value="">全部频率</option></select></label>
+          <button type="button" id="clearFilters">清除筛选</button>
+        </div>
+
+        <div class="summary-cards">
+          <article><span>有效问卷</span><strong id="totalResponses">0</strong><small>份结果</small></article>
+          <article><span>第一眼选 A 铁盒</span><strong id="firstChoiceA">—</strong><small id="firstChoiceACount">0 人</small></article>
+          <article><span>自用选择最多</span><strong id="topSelfChoice">—</strong><small id="topSelfChoiceCount">暂无资料</small></article>
+          <article><span>送礼选择最多</span><strong id="topGiftChoice">—</strong><small id="topGiftChoiceCount">暂无资料</small></article>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <b>目前还没有符合条件的问卷</b>
+          <p>新提交的问卷会自动出现在这里。也可以清除筛选查看全部结果。</p>
+        </div>
+
+        <div class="results-content" id="resultsContent"></div>
+
+        <section class="responses-section">
+          <div class="section-title">
+            <div><span>INDIVIDUAL RESPONSES</span><h2>逐份问卷答案</h2></div>
+            <p>点击记录即可展开查看该受访者的全部答案。</p>
+          </div>
+          <div id="responseList" class="response-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="adminToast" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="results.js"></script>
+  </body>
+</html>
